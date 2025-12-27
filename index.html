@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Prompt:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Base ===== */
+body{
+  margin:0;
+  font-family:'Prompt',sans-serif;
+  background:#fff5f8;
+  color:#5a3a42;
+  text-align:center;
+  overflow-x:hidden;
+}
+section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:40px 20px;
+}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.4em;
+  margin-bottom:10px;
+}
+p{
+  max-width:680px;
+  line-height:1.9;
+  font-size:1.1em;
+}
+
+/* ===== Button ===== */
+button{
+  margin-top:30px;
+  padding:12px 34px;
+  border:none;
+  border-radius:30px;
+  background:#f3a5b5;
+  color:#fff;
+  font-size:1em;
+}
+button:hover{
+  background:#e78fa3;
+}
+
+/* ===== Effects ===== */
+.fade{
+  opacity:0;
+  transform:translateY(30px);
+  transition:1s;
+}
+.fade.show{
+  opacity:1;
+  transform:none;
+}
+
+/* typing cursor */
+#typing, #secretText{
+  border-right:2px solid #e78fa3;
+  padding-right:6px;
+  white-space:pre-line;
+}
+
+/* ===== Gallery ===== */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:16px;
+  max-width:720px;
+  width:100%;
+}
+.gallery img{
+  width:100%;
+  border-radius:14px;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(231,143,163,.25);
+  transition:.3s;
+}
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+/* ===== Lightbox ===== */
+#lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(231,143,163,.85);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+#lightbox img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:12px;
+}
+
+/* ===== Hearts ===== */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 5s linear infinite;
+}
+@keyframes float{
+  to{transform:translateY(-110vh);opacity:0}
+}
+
+/* ===== Petals ===== */
+.petal{
+  position:fixed;
+  top:-10px;
+  animation:fall 10s linear infinite;
+  opacity:.8;
+}
+@keyframes fall{
+  to{transform:translateY(120vh)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== Music ===== -->
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/26/audio_8f2f9c87c7.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== Intro ===== -->
+<section>
+  <h1>Happy New Year 🎆</h1>
+  <p>For the girl who means everything to me</p>
+  <button onclick="start()">Click for Surprise</button>
+</section>
+
+<!-- ===== Feelings ===== -->
+<section class="fade">
+  <h1>My Feelings 🤍</h1>
+  <p id="typing"></p>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section class="fade">
+  <h1>Our Memories 📸</h1>
+  <div class="gallery">
+    <img src="img1.jpg">
+    <img src="img2.jpg">
+    <img src="img3.jpg">
+    <img src="img4.jpg">
+    <img src="img5.jpg">
+  </div>
+</section>
+
+<!-- ===== Secret Message ===== -->
+<section class="fade" id="secret">
+  <h1>One last thing… 💗</h1>
+  <p id="secretText"></p>
+  <button onclick="love()">Be my forever?</button>
+</section>
+
+<!-- ===== Lightbox ===== -->
+<div id="lightbox" onclick="this.style.display='none'">
+  <img>
+</div>
+
+<script>
+/* ===== Main typing text ===== */
+const text = `
+ที่ผ่านมา ทุกอย่างมันดีมากจริง ๆ
+บางวันเราอาจคุยกันน้อยลง
+เพราะต่างคนต่างมีหน้าที่ที่ต้องทำ
+
+But please know this…
+ไม่ว่าวันไหน
+เธอคือคนแรกที่ผมนึกถึงเสมอ 🤍
+`;
+
+let i = 0;
+function typeMain(){
+  if(i < text.length){
+    typing.innerHTML += text.charAt(i++);
+    setTimeout(typeMain, 60);
+  }
+}
+
+/* ===== Start ===== */
+function start(){
+  document.getElementById("bgm").play();
+  window.scrollBy(0, window.innerHeight);
+  setTimeout(typeMain, 600);
+}
+
+/* ===== Fade on scroll ===== */
+window.addEventListener("scroll", ()=>{
+  document.querySelectorAll(".fade").forEach(sec=>{
+    if(sec.getBoundingClientRect().top < window.innerHeight - 100){
+      sec.classList.add("show");
+    }
+  });
+});
+
+/* ===== Gallery lightbox ===== */
+document.querySelectorAll(".gallery img").forEach(img=>{
+  img.onclick = ()=>{
+    lightbox.style.display = "flex";
+    lightbox.querySelector("img").src = img.src;
+  }
+});
+
+/* ===== Hearts ===== */
+function love(){
+  for(let i=0;i<30;i++){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💗";
+    h.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  }
+  showSecret();
+}
+
+/* ===== Secret typing ===== */
+const secretMsg = `
+จริง ๆ แล้วมีอีกเรื่องหนึ่ง
+ที่ผมอยากบอกแค่เธอคนเดียว
+
+ไม่ว่าอนาคตจะเป็นยังไง
+ขอให้รู้ไว้ว่า
+เธอคือเหตุผลที่ทำให้ผมอยากพยายามในทุกวัน
+
+You are my love,
+you are my home 🤍
+`;
+
+let s = 0;
+function showSecret(){
+  function typeSecret(){
+    if(s < secretMsg.length){
+      secretText.innerHTML += secretMsg.charAt(s++);
+      setTimeout(typeSecret, 60);
+    }
+  }
+  typeSecret();
+}
+
+/* ===== Falling petals ===== */
+for(let i=0;i<18;i++){
+  const p = document.createElement("div");
+  p.className = "petal";
+  p.innerHTML = "💖";
+  p.style.left = Math.random()*100 + "vw";
+  p.style.fontSize = Math.random()*10 + 12 + "px";
+  p.style.animationDuration = Math.random()*5 + 6 + "s";
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
